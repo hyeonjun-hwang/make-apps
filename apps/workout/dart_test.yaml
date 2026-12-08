@@ -1,0 +1,3 @@
+# 테스트 태그. real-neon: 실제 Neon(인터넷·계정 필요)에 붙는 테스트 — REAL_NEON=1 일 때만 실행된다.
+tags:
+  real-neon:

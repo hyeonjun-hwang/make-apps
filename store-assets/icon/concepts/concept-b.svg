@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- B. 'ㅎ' 모노그램: 가로획은 바벨 봉, 동그라미는 원판 -->
+  <rect width="1024" height="1024" fill="#2E1A12"/>
+  <g fill="#FFE6D9">
+    <!-- 꼭지 -->
+    <rect x="447" y="214" width="130" height="54" rx="27"/>
+    <!-- 바벨 봉 -->
+    <rect x="282" y="318" width="460" height="58" rx="29"/>
+  </g>
+  <!-- 원판 -->
+  <circle cx="512" cy="600" r="164" fill="none" stroke="#F2711C" stroke-width="92"/>
+</svg>

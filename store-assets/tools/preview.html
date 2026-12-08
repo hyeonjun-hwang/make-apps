@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  헬스크크 스토어 에셋 미리보기 시트 (확인용, 스토어에 올리지 않음).
+  다시 만들기 (저장소 루트에서):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+      --force-device-scale-factor=1 --virtual-time-budget=5000 --window-size=2400,3295 \
+      --screenshot=store-assets/preview.png "file://$PWD/store-assets/tools/preview.html"
+  창 높이(3295)는 내용 높이와 맞춘 값이다. 줄을 늘리면 같이 늘린다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>헬스크크 스토어 에셋</title>
+<style>
+  :root { --bg: #F4F1EE; --card: #FFFFFF; --ink: #24170F; --muted: #7A6A60; --orange: #E8590C; --line: #E6DED8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 2400px; background: var(--bg); color: var(--ink);
+         font-family: 'Apple SD Gothic Neo', 'AppleSDGothicNeo', sans-serif; padding: 56px 60px 60px; }
+  header { display: flex; align-items: baseline; gap: 24px; margin-bottom: 36px; }
+  h1 { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; }
+  header span { font-size: 22px; color: var(--muted); }
+  h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px; }
+  h2 small { font-size: 20px; font-weight: 500; color: var(--muted); margin-left: 12px; }
+  .card { background: var(--card); border-radius: 28px; padding: 32px 36px; box-shadow: 0 1px 0 var(--line); }
+  .row { display: flex; gap: 36px; margin-bottom: 36px; }
+  .label { margin-top: 12px; font-size: 18px; color: var(--muted); text-align: center; line-height: 1.35; }
+  .label b { color: var(--ink); font-weight: 700; }
+
+  /* 아이콘 */
+  .icons { flex: 0 0 1140px; }
+  .icon-big { display: flex; gap: 44px; align-items: flex-start; }
+  .icon-big > div { display: flex; flex-direction: column; align-items: center; }
+  .ios { width: 180px; height: 180px; border-radius: 22.37%; overflow: hidden; }
+  .ios img { width: 100%; height: 100%; display: block; }
+  /* 안드로이드 적응형: 108dp 레이어 중 가운데 72dp가 보인다 → 보이는 지름 D, 레이어 1.5D */
+  .adaptive { width: 180px; height: 180px; overflow: hidden; background: #E8590C; position: relative; }
+  .adaptive img { position: absolute; width: 150%; height: 150%; left: -25%; top: -25%; }
+  .circle { border-radius: 50%; }
+  .squircle { border-radius: 32%; }
+  .gp { width: 180px; height: 180px; border-radius: 20%; overflow: hidden; }
+  .gp img { width: 100%; height: 100%; display: block; }
+  .smalls { display: flex; gap: 24px; margin-top: 30px; }
+  .tray { flex: 1; border-radius: 22px; padding: 22px 26px; display: flex; gap: 30px; align-items: flex-start; }
+  .tray.light { background: linear-gradient(135deg, #E9EEF5, #DCE4EE); }
+  .tray.dark { background: linear-gradient(135deg, #1D2230, #10131A); }
+  .tray > div { display: flex; flex-direction: column; align-items: center; width: 74px; }
+  .tray .ios, .tray .adaptive { width: 48px; height: 48px; }
+  .tray .t { margin-top: 8px; font-size: 14px; }
+  .tray.light .t { color: #2A2F38; } .tray.dark .t { color: #E8ECF3; }
+  .tray .s { font-size: 12px; opacity: .6; margin-top: 2px; }
+  .tray.light .s { color: #2A2F38; } .tray.dark .s { color: #E8ECF3; }
+
+  /* 피처 그래픽 */
+  .fg { flex: 1; display: flex; flex-direction: column; }
+  .fg img { width: 1024px; height: 500px; display: block; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+
+  /* 스크린샷 */
+  .shots { display: flex; justify-content: space-between; }
+  .shots figure { display: flex; flex-direction: column; align-items: center; }
+  .shots img { display: block; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 6px 18px rgba(60,30,10,.10); }
+  .gp-shots img { width: 540px; height: 960px; }
+  .as-shots img { width: 520px; height: 1130px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>헬스크크 스토어 에셋</h1>
+    <span>store-assets/ · 아이콘 시안 A(원판 그래프) · 모든 이미지는 알파 채널 없음</span>
+  </header>
+
+  <div class="row">
+    <section class="card icons">
+      <h2>앱 아이콘 <small>icon/final/</small></h2>
+      <div class="icon-big">
+        <div><div class="ios"><img src="../icon/final/app-store-1024.png"></div><p class="label"><b>iOS 마스크</b><br>app-store-1024.png · 1024²</p></div>
+        <div><div class="adaptive circle"><img src="../icon/final/adaptive-foreground.png"></div><p class="label"><b>Android 원형</b><br>적응형 전경 + #E8590C</p></div>
+        <div><div class="adaptive squircle"><img src="../icon/final/adaptive-foreground.png"></div><p class="label"><b>Android 스쿼클</b><br>적응형 전경 + #E8590C</p></div>
+        <div><div class="gp"><img src="../icon/final/google-play-512.png"></div><p class="label"><b>Google Play</b><br>google-play-512.png · 512²</p></div>
+      </div>
+      <div class="smalls">
+        <div class="tray light">
+          <div><div class="ios"><img src="../icon/final/app-store-1024.png"></div><span class="t">헬스크크</span><span class="s">iOS 48</span></div>
+          <div><div class="adaptive circle"><img src="../icon/final/adaptive-foreground.png"></div><span class="t">헬스크크</span><span class="s">원형 48</span></div>
+          <div><div class="adaptive squircle"><img src="../icon/final/adaptive-foreground.png"></div><span class="t">헬스크크</span><span class="s">스쿼클 48</span></div>
+        </div>
+        <div class="tray dark">
+          <div><div class="ios"><img src="../icon/final/app-store-1024.png"></div><span class="t">헬스크크</span><span class="s">iOS 48</span></div>
+          <div><div class="adaptive circle"><img src="../icon/final/adaptive-foreground.png"></div><span class="t">헬스크크</span><span class="s">원형 48</span></div>
+          <div><div class="adaptive squircle"><img src="../icon/final/adaptive-foreground.png"></div><span class="t">헬스크크</span><span class="s">스쿼클 48</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="card fg">
+      <h2>피처 그래픽 <small>feature-graphic/feature-graphic-1024x500.png · 1024×500 (실제 크기)</small></h2>
+      <img src="../feature-graphic/feature-graphic-1024x500.png">
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:36px">
+    <h2>Google Play 휴대전화 스크린샷 <small>screenshots/google-play/ · 1080×1920 (9:16) × 4 · 50% 축소 표시</small></h2>
+    <div class="shots gp-shots">
+      <figure><img src="../screenshots/google-play/01-workout.png"><figcaption class="label"><b>01-workout.png</b> · 1080×1920</figcaption></figure>
+      <figure><img src="../screenshots/google-play/02-progress.png"><figcaption class="label"><b>02-progress.png</b> · 1080×1920</figcaption></figure>
+      <figure><img src="../screenshots/google-play/03-history.png"><figcaption class="label"><b>03-history.png</b> · 1080×1920</figcaption></figure>
+      <figure><img src="../screenshots/google-play/04-signup.png"><figcaption class="label"><b>04-signup.png</b> · 1080×1920</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>App Store 6.9" 스크린샷 <small>screenshots/app-store/ · 1320×2868 × 4 (6.3" 1206×2622 세트는 app-store/6.3-inch/) · 39% 축소 표시</small></h2>
+    <div class="shots as-shots">
+      <figure><img src="../screenshots/app-store/01-workout.png"><figcaption class="label"><b>01-workout.png</b> · 1320×2868</figcaption></figure>
+      <figure><img src="../screenshots/app-store/02-progress.png"><figcaption class="label"><b>02-progress.png</b> · 1320×2868</figcaption></figure>
+      <figure><img src="../screenshots/app-store/03-history.png"><figcaption class="label"><b>03-history.png</b> · 1320×2868</figcaption></figure>
+      <figure><img src="../screenshots/app-store/04-signup.png"><figcaption class="label"><b>04-signup.png</b> · 1320×2868</figcaption></figure>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>헬스크크 최종 아이콘</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; background: #F4F2F0; }
+  body { font-family: 'Apple SD Gothic Neo', -apple-system, sans-serif; color: #231A16; padding: 52px 60px; -webkit-font-smoothing: antialiased; }
+  header { display: flex; align-items: baseline; gap: 18px; margin-bottom: 30px; }
+  header h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+  header p { font-size: 17px; color: #7A6A62; }
+  .card { background: #fff; border-radius: 28px; padding: 36px 40px; box-shadow: 0 1px 2px rgba(60,30,20,.06); }
+  .masks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; margin-bottom: 24px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .cap { font-size: 15px; font-weight: 700; }
+  .sub { font-size: 12.5px; color: #8E7F77; margin-top: -10px; text-align: center; }
+  .icon { position: relative; overflow: hidden; }
+  .icon > img { position: absolute; display: block; }
+  .full > img { inset: 0; width: 100%; height: 100%; }
+  /* 적응형: 1024 레이어 = 108dp, 보이는 건 가운데 72dp → 1.5배 확대 */
+  .adapt > img { width: 150%; height: 150%; left: -25%; top: -25%; }
+  .ios { border-radius: 22.37%; }
+  .play { border-radius: 30%; }
+  .circle { border-radius: 50%; }
+  .squircle { clip-path: url(#squircle); }
+  .mono > img.fg { filter: brightness(0) saturate(100%) invert(18%) sepia(25%) saturate(1200%) hue-rotate(340deg); }
+  .mono { background: #FFDBCC; }
+  .homes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .home { border-radius: 22px; padding: 26px 32px; display: flex; align-items: flex-end; gap: 34px; }
+  .home.light { background: linear-gradient(135deg, #E9EEF5, #DCE4EE); }
+  .home.dark { background: linear-gradient(135deg, #1B1F27, #0E1116); }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .app .n { font-size: 11px; font-weight: 500; }
+  .home.light .n { color: #2A2F38; }
+  .home.dark .n { color: #E8EAEE; }
+  .app .px { font-size: 10px; opacity: .55; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <clipPath id="squircle" clipPathUnits="objectBoundingBox"><path id="sq"/></clipPath>
+</defs></svg>
+
+<header>
+  <h1>헬스크크 최종 아이콘 · A 원판 그래프</h1>
+  <p>Android는 실제 적응형 레이어(전경 PNG + 배경)로 합성</p>
+</header>
+
+<div class="card masks" id="masks"></div>
+<div class="homes" id="homes"></div>
+
+<script>
+  // 초타원(squircle) 마스크 경로, n=4
+  const pts = [];
+  for (let i = 0; i < 128; i++) {
+    const t = (i / 128) * 2 * Math.PI, c = Math.cos(t), s = Math.sin(t);
+    const x = 0.5 + 0.5 * Math.sign(c) * Math.pow(Math.abs(c), 0.5);
+    const y = 0.5 + 0.5 * Math.sign(s) * Math.pow(Math.abs(s), 0.5);
+    pts.push(`${x.toFixed(4)},${y.toFixed(4)}`);
+  }
+  document.getElementById('sq').setAttribute('d', `M${pts.join('L')}Z`);
+
+  const F = '../final/';
+  const v = Date.now();
+  const ios = (s) => `<div class="icon full ios" style="width:${s}px;height:${s}px"><img src="${F}app-store-1024.png?v=${v}"></div>`;
+  const play = (s) => `<div class="icon full play" style="width:${s}px;height:${s}px"><img src="${F}google-play-512.png?v=${v}"></div>`;
+  const adapt = (s, shape) => `<div class="icon adapt ${shape}" style="width:${s}px;height:${s}px">
+      <img src="${F}adaptive-background.png?v=${v}"><img src="${F}adaptive-foreground.png?v=${v}"></div>`;
+  const mono = (s) => `<div class="icon adapt circle mono" style="width:${s}px;height:${s}px"><img class="fg" src="${F}adaptive-monochrome.png?v=${v}"></div>`;
+
+  const cells = [
+    ['iOS', 'app-store-1024.png', ios(200)],
+    ['Android 원형', '적응형 전경 + 배경', adapt(200, 'circle')],
+    ['Android 스쿼클', '적응형 전경 + 배경', adapt(200, 'squircle')],
+    ['Android 테마 아이콘', 'monochrome (13+)', mono(200)],
+    ['Google Play', 'google-play-512.png', play(200)],
+  ];
+  document.getElementById('masks').innerHTML = cells.map(([c, s, h]) =>
+    `<div class="cell">${h}<div class="cap">${c}</div><div class="sub">${s}</div></div>`).join('');
+
+  const app = (html, label) => `<div class="app">${html}<span class="n">헬스크크</span><span class="n px">${label}</span></div>`;
+  const row = () => [
+    app(ios(64), 'iOS 64'), app(ios(48), 'iOS 48'),
+    app(adapt(48, 'circle'), '원형 48'), app(adapt(48, 'squircle'), '스쿼클 48'), app(mono(48), '테마 48'),
+  ].join('');
+  document.getElementById('homes').innerHTML =
+    `<div class="home light">${row()}</div><div class="home dark">${row()}</div>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  스토어 스크린샷 1장 템플릿. render.sh가 크기·문구·캡처를 쿼리로 넘겨 헤드리스 Chrome으로 PNG를 찍는다.
+  쿼리: shot=../raw/xxx.png  title=큰 문구  sub=작은 문구(선택)
+  창 크기(= 출력 크기)는 render.sh의 --window-size로 정한다. 모든 치수는 vw/vh 기준이라 크기와 무관하게 같은 모양.
+  기기 그림은 CSS로 그린 일반적인 폰 테두리(특정 회사 기기 아트·상표 없음). 글꼴은 시스템 Apple SD Gothic Neo.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>store screenshot</title>
+<style>
+  :root {
+    --orange: #E8590C;      /* 아이콘 배경색 = 시드 색 */
+    --orange-deep: #C2410C;
+    --peach: #FFDBCF;       /* M3 primaryContainer (시드 #E8590C) */
+    --cream: #FFF4EF;
+    --ink: #1F130D;         /* 폰 테두리 */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(120vw 70vh at 50% 0%, #F2701F 0%, rgba(242,112,31,0) 70%),
+      linear-gradient(180deg, var(--orange) 0%, var(--orange-deep) 100%);
+    font-family: 'Apple SD Gothic Neo', 'AppleSDGothicNeo', sans-serif;
+    color: #fff;
+    display: flex; flex-direction: column; align-items: center;
+    position: relative;
+  }
+  /* 아이콘 모양(원판 = 막대그래프)을 배경에 아주 옅게 */
+  .deco { position: absolute; display: flex; align-items: center; gap: 2.2vw; opacity: .10; }
+  .deco i { display: block; background: #fff; border-radius: 2.4vw; width: 8vw; }
+  .deco.a { right: -4vw; bottom: 20vh; }
+  .deco.b { left: -6vw; top: 30vh; transform: scaleX(-1); }
+
+  header {
+    flex: 0 0 auto; width: 100%;
+    padding: 9.5vw 7vw 0; text-align: center; position: relative; z-index: 2;
+  }
+  h1 {
+    font-weight: 800; font-size: 10.2vw; line-height: 1.18; letter-spacing: -0.04em;
+    text-shadow: 0 .4vw 1.6vw rgba(120, 30, 0, .18);
+    word-break: keep-all;
+  }
+  p.sub {
+    margin-top: 2.6vw; font-weight: 500; font-size: 4.6vw; line-height: 1.35; letter-spacing: -0.02em;
+    color: var(--cream); opacity: .95; word-break: keep-all;
+  }
+  main {
+    flex: 1 1 auto; min-height: 0; width: 100%;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding: 6.5vw 0 0; position: relative; z-index: 2;
+  }
+  /* 폰: 높이를 남은 공간에 맞추고 아래쪽은 화면 밖으로 살짝 잘리게(바닥 여백 대신) */
+  .phone {
+    height: calc(100% + 9vw);
+    aspect-ratio: 1080 / 2400;   /* 화면 비율, 테두리는 padding으로 더함 */
+    box-sizing: content-box;
+    padding: 2.3vw;
+    background: var(--ink);
+    border-radius: 9vw;
+    box-shadow:
+      0 0 0 .45vw #3a2a22,
+      0 4vw 9vw rgba(80, 20, 0, .38),
+      0 1vw 2.5vw rgba(80, 20, 0, .25);
+    position: relative;
+  }
+  .screen {
+    width: 100%; height: 100%; border-radius: 6.9vw; overflow: hidden; background: #F5F5F3;
+    position: relative;
+  }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* 작은 전면 카메라 점(일반적인 펀치홀) */
+  .screen::after {
+    content: ''; position: absolute; top: 1.7%; left: 50%; width: 3.1vw; height: 3.1vw;
+    transform: translateX(-50%); border-radius: 50%; background: #0d0907;
+  }
+  /* 9:16처럼 덜 긴 화면에서는 폰을 조금 더 위로 */
+  @media (max-aspect-ratio: 10/17) { main { padding-top: 7.5vw; } }
+  /* 아이폰처럼 아주 긴 화면(가로/세로 < 0.5): 폰 너비를 고정해 옆 여백을 두고, 폰 전체가 보이게 */
+  @media (max-aspect-ratio: 1/2) {
+    header { padding-top: 15vw; }
+    h1 { font-size: 11vw; }
+    p.sub { font-size: 5vw; margin-top: 3vw; }
+    main { padding-top: 9vw; }
+    .phone { height: auto; width: 72vw; }
+  }
+</style>
+</head>
+<body>
+  <div class="deco a"><i style="height:18vw"></i><i style="height:27vw"></i><i style="height:37vw"></i></div>
+  <div class="deco b"><i style="height:14vw"></i><i style="height:21vw"></i><i style="height:29vw"></i></div>
+  <header>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+  <main>
+    <div class="phone"><div class="screen"><img id="shot" alt=""></div></div>
+  </main>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.getElementById('title').innerHTML = (q.get('title') || '문구').replace(/\\n|\|/g, '<br>');
+  const sub = q.get('sub');
+  if (sub) document.getElementById('sub').textContent = sub; else document.getElementById('sub').remove();
+  document.getElementById('shot').src = q.get('shot') || '../raw/workout-s5.png';
+</script>
+</body>
+</html>

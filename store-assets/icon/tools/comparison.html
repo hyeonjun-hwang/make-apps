@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>헬스크크 아이콘 시안 비교</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1680px; background: #F4F2F0; }
+  body {
+    font-family: 'Apple SD Gothic Neo', -apple-system, sans-serif;
+    color: #231A16; padding: 56px 64px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 36px; }
+  header h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+  header p { font-size: 18px; color: #7A6A62; }
+  .cols, .row { display: grid; grid-template-columns: 260px 360px 220px 220px 1fr; gap: 36px; align-items: center; }
+  .cols { font-size: 14px; font-weight: 600; color: #8E7F77; padding: 0 32px 12px; letter-spacing: 0.2px; }
+  .row { background: #FFFFFF; border-radius: 28px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(60,30,20,.06); }
+  .label .letter { font-size: 64px; font-weight: 800; line-height: 1; color: #E8590C; }
+  .label h2 { font-size: 24px; font-weight: 800; margin: 16px 0 10px; letter-spacing: -0.3px; }
+  .label p { font-size: 16px; line-height: 1.5; color: #5E504A; }
+  .label .sw { display: flex; gap: 8px; margin-top: 16px; }
+  .label .sw span { width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .big { width: 360px; height: 360px; display: block; }
+  .mask { display: flex; justify-content: center; }
+  .ios { width: 200px; height: 200px; border-radius: 22.37%; overflow: hidden; }
+  .ios img { width: 100%; height: 100%; display: block; }
+    /* Android 적응형 아이콘: 1024 전체가 108dp 레이어, 보이는 건 가운데 72dp(66.7%) → 1.5배 확대 후 원형 */
+  .and { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; position: relative; }
+  .and img { position: absolute; width: 150%; height: 150%; left: -25%; top: -25%; display: block; }
+  .acrop { border-radius: 50%; overflow: hidden; position: relative; }
+  .acrop img { position: absolute; width: 150%; height: 150%; left: -25%; top: -25%; border-radius: 0 !important; }
+  .homes { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+  .home { border-radius: 20px; padding: 18px 24px; display: flex; align-items: flex-end; gap: 28px; }
+  .home.light { background: linear-gradient(135deg, #E9EEF5, #DCE4EE); }
+  .home.dark { background: linear-gradient(135deg, #1B1F27, #0E1116); }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .app img { display: block; border-radius: 22.37%; }
+  .app .n { font-size: 11px; font-weight: 500; }
+  .home.light .n { color: #2A2F38; }
+  .home.dark .n { color: #E8EAEE; }
+  .app .px { font-size: 10px; opacity: .55; }
+</style>
+</head>
+<body>
+<header>
+  <h1>헬스크크 앱 아이콘 시안</h1>
+  <p>A · B · C 중 하나를 골라 주세요</p>
+</header>
+
+<div class="cols"><div>시안</div><div>원본 (1024px 축소)</div><div style="text-align:center">iOS 모서리</div><div style="text-align:center">Android 원형 (적응형)</div><div>홈 화면 (64px · 48px)</div></div>
+
+<div id="rows"></div>
+
+<script>
+  const concepts = [
+    { id: 'a', name: '원판 그래프', desc: '바벨 한쪽 끝의 원판 3장이 점점 커져, 그대로 성장 막대그래프가 됩니다.', colors: ['#E8590C', '#FFFFFF'] },
+    { id: 'b', name: 'ㅎ 모노그램', desc: '헬스의 ‘ㅎ’. 가로획은 바벨 봉, 동그라미는 원판입니다.', colors: ['#2E1A12', '#FFE6D9', '#F2711C'] },
+    { id: 'c', name: '웃는 덤벨', desc: '휘어진 덤벨이 입, ^^ 눈이 웃는 얼굴. 이름의 ‘크크’를 담았습니다.', colors: ['#FFDCC8', '#E8590C'] },
+  ];
+  const v = Date.now();
+  const src = (id) => `../concepts/concept-${id}.svg?v=${v}`;
+  const app = (id, size, circle = false) => {
+    const icon = circle
+      ? `<div class="acrop" style="width:${size}px;height:${size}px"><img src="${src(id)}"></div>`
+      : `<img src="${src(id)}" width="${size}" height="${size}">`;
+    return `<div class="app">${icon}<span class="n">헬스크크</span><span class="n px">${size}px${circle ? ' 원형' : ''}</span></div>`;
+  };
+  document.getElementById('rows').innerHTML = concepts.map(c => `
+    <div class="row">
+      <div class="label">
+        <div class="letter">${c.id.toUpperCase()}</div>
+        <h2>${c.name}</h2>
+        <p>${c.desc}</p>
+        <div class="sw">${c.colors.map(x => `<span style="background:${x}"></span>`).join('')}</div>
+      </div>
+      <img class="big" src="${src(c.id)}">
+      <div class="mask"><div class="ios"><img src="${src(c.id)}"></div></div>
+      <div class="mask"><div class="and"><img src="${src(c.id)}"></div></div>
+      <div class="homes">
+        <div class="home light">${app(c.id, 64)}${app(c.id, 48)}${app(c.id, 48, true)}</div>
+        <div class="home dark">${app(c.id, 64)}${app(c.id, 48)}${app(c.id, 48, true)}</div>
+      </div>
+    </div>`).join('');
+</script>
+</body>
+</html>

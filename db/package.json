@@ -1,0 +1,17 @@
+{
+  "name": "app-factory-db",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "test": "vitest run",
+    "check": "npm test"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.10",
+    "vitest": "^5.0.5"
+  }
+}

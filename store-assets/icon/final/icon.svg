@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- 헬스크크 앱 아이콘 (최종 = 시안 A '원판 그래프')
+       바벨 한쪽 끝에 끼운 원판 3장이 왼쪽→오른쪽으로 커지며 성장 막대그래프처럼 보인다.
+       스토어·iOS용 원본: 배경까지 꽉 찬 불투명 정사각형. 모서리는 각 OS가 깎는다. -->
+  <rect width="1024" height="1024" fill="#E8590C"/>
+  <g id="mark" fill="#FFFFFF">
+    <rect x="215" y="490" width="70" height="44" rx="22"/>   <!-- 슬리브 끝 -->
+    <rect x="265" y="402" width="86" height="220" rx="30"/>  <!-- 원판 1 -->
+    <rect x="381" y="347" width="98" height="330" rx="32"/>  <!-- 원판 2 -->
+    <rect x="509" y="287" width="112" height="450" rx="34"/> <!-- 원판 3 -->
+    <rect x="609" y="462" width="44" height="100" rx="14"/>  <!-- 칼라 -->
+    <rect x="629" y="490" width="180" height="44" rx="22"/>  <!-- 손잡이 -->
+  </g>
+</svg>

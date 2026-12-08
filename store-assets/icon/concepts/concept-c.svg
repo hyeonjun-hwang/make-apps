@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- C. 크크 웃는 덤벨: 휘어진 덤벨이 입, ^^ 눈 -->
+  <defs>
+    <!-- 덤벨 한쪽 끝: 원판 + 봉 끝. 로컬 -y 방향이 바깥쪽 -->
+    <g id="end">
+      <rect x="-104" y="-44" width="208" height="88" rx="30"/>
+      <rect x="-26" y="-92" width="52" height="80" rx="26"/>
+    </g>
+  </defs>
+  <rect width="1024" height="1024" fill="#FFDCC8"/>
+  <g transform="translate(512 512) scale(.9) translate(-512 -518)">
+    <g fill="none" stroke="#E8590C" stroke-linecap="round" stroke-linejoin="round">
+      <!-- ^^ 눈 -->
+      <path d="M350 414 L410 354 L470 414" stroke-width="58"/>
+      <path d="M554 414 L614 354 L674 414" stroke-width="58"/>
+      <!-- 입 = 덤벨 봉 (원호) -->
+      <path d="M287 560 A260 260 0 0 0 737 560" stroke-width="58"/>
+    </g>
+    <g fill="#E8590C">
+      <use xlink:href="#end" transform="translate(737 560) rotate(30)"/>
+      <use xlink:href="#end" transform="translate(287 560) rotate(-30)"/>
+    </g>
+  </g>
+</svg>

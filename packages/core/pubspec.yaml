@@ -1,0 +1,15 @@
+name: app_core
+description: 모든 앱이 공유하는 순수 Dart 유틸 (환경변수, 에러, 날짜·숫자 포맷). Flutter에 의존하지 않는다.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  intl: ^0.20.2
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.31.1

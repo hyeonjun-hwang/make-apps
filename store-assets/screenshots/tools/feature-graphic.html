@@ -1,0 +1,87 @@
+<!doctype html>
+<!--
+  구글 플레이 피처 그래픽(1024x500) 템플릿. render.sh가 헤드리스 Chrome으로 찍는다.
+  쿼리: icon=<아이콘 PNG 경로(1024 정사각, 불투명)>  — 없으면 점선 "아이콘 자리"로 초안을 만든다.
+        shot=../raw/xxx.png (오른쪽 폰 화면, 기본 stats-s9-bench.png)
+  ★ ICON SLOT: 아래 <div class="icon-slot"> 하나가 아이콘 자리다. 정사각 아이콘을 둥근 사각 타일로 잘라 보여 준다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>feature graphic</title>
+<style>
+  :root { --orange: #E8590C; --orange-deep: #C2410C; --cream: #FFF4EF; --ink: #1F130D; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(700px 420px at 18% 20%, #F57A2A 0%, rgba(245,122,42,0) 70%),
+      linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+    font-family: 'Apple SD Gothic Neo', 'AppleSDGothicNeo', sans-serif; color: #fff;
+  }
+  .deco { position: absolute; display: flex; align-items: center; gap: 18px; opacity: .10; left: 440px; top: 70px; }
+  .deco i { display: block; width: 64px; background: #fff; border-radius: 20px; }
+
+  .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 470px;
+          display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 22px; }
+
+  /* ── ICON SLOT ─────────────────────────────── */
+  .icon-slot {
+    width: 112px; height: 112px; flex: 0 0 auto; border-radius: 26px; overflow: hidden;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.95), 0 12px 28px rgba(90,25,0,.35);
+    background: var(--orange);
+  }
+  .icon-slot img { display: block; width: 100%; height: 100%; }
+  .icon-slot.empty {
+    box-shadow: none; background: rgba(255,255,255,.12);
+    border: 3px dashed rgba(255,255,255,.85);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 700; letter-spacing: .02em; color: #fff; text-align: center; line-height: 1.2;
+  }
+  /* ──────────────────────────────────────────── */
+
+  .name { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+          text-shadow: 0 3px 12px rgba(120,30,0,.2); }
+  h1 { margin-top: 34px; font-size: 40px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.22; word-break: keep-all; }
+  p { margin-top: 14px; font-size: 21px; font-weight: 500; color: var(--cream); letter-spacing: -0.02em; }
+
+  .phone {
+    position: absolute; left: 655px; top: 70px; width: 300px;
+    aspect-ratio: 1080 / 2400; box-sizing: content-box; padding: 10px;
+    background: var(--ink); border-radius: 42px;
+    box-shadow: 0 0 0 2px #3a2a22, 0 24px 50px rgba(80,20,0,.40);
+    transform: rotate(-6deg); transform-origin: top center;
+  }
+  .screen { width: 100%; height: 100%; border-radius: 32px; overflow: hidden; position: relative; background: #F5F5F3; }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .screen::after { content: ''; position: absolute; top: 1.7%; left: 50%; width: 13px; height: 13px;
+                   transform: translateX(-50%); border-radius: 50%; background: #0d0907; }
+</style>
+</head>
+<body>
+  <div class="deco"><i style="height:120px"></i><i style="height:180px"></i><i style="height:250px"></i></div>
+  <div class="copy">
+    <div class="brand">
+      <div class="icon-slot empty" id="icon">아이콘<br>자리</div>
+      <div class="name">헬스크크</div>
+    </div>
+    <h1>세트·무게 10초 기록,<br>늘어나는 무게는 그래프로</h1>
+    <p>헬스장에서 바로 쓰는 간단한 운동 기록</p>
+  </div>
+  <div class="phone"><div class="screen"><img id="shot" alt=""></div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const icon = q.get('icon');
+  if (icon) {
+    const slot = document.getElementById('icon');
+    slot.classList.remove('empty'); slot.textContent = '';
+    const img = document.createElement('img');
+    img.src = icon.startsWith('/') ? 'file://' + icon : icon;
+    slot.appendChild(img);
+  }
+  document.getElementById('shot').src = q.get('shot') || '../raw/stats-s9-bench.png';
+</script>
+</body>
+</html>

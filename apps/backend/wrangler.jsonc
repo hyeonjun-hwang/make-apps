@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "app-factory-backend",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-30",
+  // 비밀이 아닌 설정값만 여기에. 비밀값(DATABASE_URL 등)은 절대 넣지 않는다.
+  // 로컬(wrangler dev)에서는 apps/backend/.env 값이 이 값을 덮어쓴다.
+  "vars": {
+    "APP_ENV": "prod",
+    // 개인정보처리방침(/privacy/workout)의 문의 이메일. 비우면 페이지에 "(앱 주인이 입력해야 함)" 표시
+    "PRIVACY_CONTACT_EMAIL": "hwanga555@gmail.com",
+    // 개인정보처리방침의 데이터 저장 국가 (Neon 프로젝트 리전)
+    "PRIVACY_DATA_REGION": "싱가포르 (AWS ap-southeast-1)"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

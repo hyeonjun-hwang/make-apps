@@ -1,0 +1,35 @@
+# ── 비밀값: 절대 git에 올리지 않는다 ─────────────────────
+# .env.example(빈 템플릿)만 올린다.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# 안드로이드 서명 키(업로드 키): 절대 git에 올리지 않는다
+key.properties
+*.jks
+*.keystore
+
+# ── Dart / Flutter ───────────────────────────────────────
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+**/doc/api/
+*.iml
+.idea/
+.DS_Store
+
+# 워크스페이스는 루트 pubspec.lock 하나만 쓴다(앱 재현성을 위해 올린다).
+# 하위 폴더에 생긴 lock 파일은 무시.
+packages/**/pubspec.lock
+apps/**/pubspec.lock
+
+# ── Node / Cloudflare (apps/backend) ─────────────────────
+node_modules/
+.wrangler/
+dist/
+npm-debug.log*

@@ -1,0 +1,18 @@
+name: app_ui
+description: 모든 앱이 공유하는 디자인 시스템 (테마, 색, 글꼴, 간격, 공통 위젯).
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

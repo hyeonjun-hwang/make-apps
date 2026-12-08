@@ -1,0 +1,23 @@
+name: app_data
+description: 로그인(Neon Auth)·백엔드 API 호출·공통 모델. 모든 앱이 서버와 통신할 때 이 패키지를 쓴다.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  app_core: any
+  connectivity_plus: ^7.3.2
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  flutter_secure_storage: ^11.2.0
+  http: ^1.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Android 적응형 아이콘 전경 (투명 배경). 1024px = 108dp 레이어.
+       안전영역 66dp = 반지름 313px. 마크를 0.86배로 줄여 최대 반지름 256px(안전영역의 약 82%)에 둔다. -->
+  <g fill="#FFFFFF" transform="translate(512 512) scale(0.86) translate(-512 -512)">
+    <rect x="215" y="490" width="70" height="44" rx="22"/>
+    <rect x="265" y="402" width="86" height="220" rx="30"/>
+    <rect x="381" y="347" width="98" height="330" rx="32"/>
+    <rect x="509" y="287" width="112" height="450" rx="34"/>
+    <rect x="609" y="462" width="44" height="100" rx="14"/>
+    <rect x="629" y="490" width="180" height="44" rx="22"/>
+  </g>
+</svg>
