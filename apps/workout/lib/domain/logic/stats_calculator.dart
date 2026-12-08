@@ -8,6 +8,48 @@ import '../models/workout.dart';
 /// 통계 계산(순수 함수, PRD 5.4). StatsRepository 구현이 사용한다.
 /// 모든 값은 **완료 세트만** 반영한다.
 abstract final class StatsCalculator {
+  static StreakStats currentStreak(
+    List<WorkoutDay> days, {
+    required DateTime today,
+  }) {
+    final now = DateUtil.dateOnly(today);
+    final dates = {
+      for (final day in days)
+        if (_isWorkoutDay(day) && !DateUtil.isAfterDay(day.date, now))
+          DateUtil.toDateKey(day.date),
+    };
+    final workedToday = dates.contains(DateUtil.toDateKey(now));
+    var cursor = workedToday ? now : DateUtil.addDays(now, -1);
+    var count = 0;
+    while (dates.contains(DateUtil.toDateKey(cursor))) {
+      count++;
+      cursor = DateUtil.addDays(cursor, -1);
+    }
+    return StreakStats(
+      streakDays: count,
+      workedToday: workedToday,
+      hasAnyWorkout: dates.isNotEmpty,
+    );
+  }
+
+  /// Epley. 1회는 실제 무게 그대로, 완료된 1~12회·양수 무게만 대상.
+  static double? estimatedOneRepMaxKg(WorkoutSet set) {
+    final weight = set.weightKg;
+    final reps = set.reps;
+    if (!set.isCompleted ||
+        weight == null ||
+        !weight.isFinite ||
+        weight <= 0 ||
+        reps == null ||
+        reps < 1 ||
+        reps > 12) {
+      return null;
+    }
+    // 입력은 0.25kg 단위라 정수 곱을 먼저 하면 동률 후보의 부동소수점
+    // 오차를 피할 수 있다. weight × (1 + reps / 30)과 같은 Epley 식이다.
+    return reps == 1 ? weight : weight * (30 + reps) / 30;
+  }
+
   static WeekStats weekStats(List<WorkoutDay> days, DateTime anyDayInWeek) {
     final monday = DateUtil.startOfWeek(anyDayInWeek);
     final previousMonday = DateUtil.addDays(monday, -7);
@@ -125,10 +167,36 @@ abstract final class StatsCalculator {
           ExerciseHistoryItem(date: d.date, sets: List.unmodifiable(d.sets)),
       ]),
       best: _best(exercise.recordType, perDay),
+      estimatedOneRepMax: _estimatedBest(exercise.recordType, perDay),
     );
   }
 
   // ── 내부
+
+  static EstimatedOneRepMax? _estimatedBest(
+    RecordType type,
+    List<({DateTime date, List<WorkoutSet> sets})> perDay,
+  ) {
+    if (type != RecordType.weightReps) return null;
+    EstimatedOneRepMax? best;
+    for (final day in perDay) {
+      for (final set in day.sets) {
+        final value = estimatedOneRepMaxKg(set);
+        if (value == null) continue;
+        if (best == null ||
+            value > best.valueKg ||
+            (value == best.valueKg && day.date.isAfter(best.date))) {
+          best = EstimatedOneRepMax(
+            valueKg: value,
+            weightKg: set.weightKg!,
+            reps: set.reps!,
+            date: day.date,
+          );
+        }
+      }
+    }
+    return best;
+  }
 
   static bool _isWorkoutDay(WorkoutDay day) =>
       day.entries.any((e) => e.completedSetCount > 0);

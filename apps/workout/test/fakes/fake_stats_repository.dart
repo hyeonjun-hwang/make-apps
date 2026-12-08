@@ -12,6 +12,15 @@ class FakeStatsRepository implements StatsRepository {
   final DateTime Function() today;
 
   WeekStats? weekStats;
+  StreakStats streak = const StreakStats(
+    streakDays: 0,
+    workedToday: false,
+    hasAnyWorkout: false,
+  );
+
+  @override
+  Stream<StreakStats> watchCurrentStreak({required DateTime today}) =>
+      watchComputed(_changes.stream, () => streak);
   List<WeeklyCount>? weeklyCounts;
   List<ExerciseStatsItem> statsList = const [];
 

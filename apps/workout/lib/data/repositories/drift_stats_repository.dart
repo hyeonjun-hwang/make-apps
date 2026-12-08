@@ -12,6 +12,14 @@ class DriftStatsRepository implements StatsRepository {
   final LocalReader _r;
 
   @override
+  Stream<StreakStats> watchCurrentStreak({required DateTime today}) => _r.watch(
+    () async => StatsCalculator.currentStreak(
+      await _r.loadDays(toKey: DateUtil.toDateKey(today)),
+      today: today,
+    ),
+  );
+
+  @override
   Stream<WeekStats> watchWeekStats(DateTime anyDayInWeek) => _r.watch(() async {
     final monday = DateUtil.startOfWeek(anyDayInWeek);
     final days = await _r.loadDays(

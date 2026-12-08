@@ -9,6 +9,7 @@ import '../common/async_value_view.dart';
 import '../common/routes.dart';
 import '../workout/exercise_entry_card.dart';
 import 'progress_line_chart.dart';
+import 'estimated_max_card.dart';
 
 /// S9 종목별 기록 변화.
 class ExerciseProgressScreen extends ConsumerStatefulWidget {
@@ -131,6 +132,11 @@ class _ExerciseProgressScreenState
                     record: p.best!,
                     recordType: p.exercise.recordType,
                   ),
+                ],
+                if (p.exercise.recordType == RecordType.weightReps &&
+                    p.estimatedOneRepMax != null) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  EstimatedMaxCard(record: p.estimatedOneRepMax!),
                 ],
                 const SectionHeader(title: '날짜별 기록'),
                 if (p.history.isEmpty)

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_core/app_core.dart';
 import 'package:app_data/app_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,9 +29,16 @@ final syncServiceProvider = Provider<SyncService>(
 );
 
 /// 오늘(날짜만). clockProvider(app_data) 기반. 앱이 다시 앞으로 나오면 invalidate된다.
-final todayProvider = Provider<DateTime>(
-  (ref) => DateUtil.dateOnly(ref.watch(clockProvider).now()),
-);
+final todayProvider = Provider<DateTime>((ref) {
+  final now = ref.watch(clockProvider).now();
+  final today = DateUtil.dateOnly(now);
+  final timer = Timer(
+    DateUtil.addDays(today, 1).difference(now),
+    ref.invalidateSelf,
+  );
+  ref.onDispose(timer.cancel);
+  return today;
+});
 
 typedef DateRange = ({DateTime from, DateTime to});
 typedef PreviousRecordQuery = ({String exerciseId, DateTime before});
@@ -81,6 +90,12 @@ final weekStatsProvider = StreamProvider.autoDispose<WeekStats>(
   (ref) => ref
       .watch(statsRepositoryProvider)
       .watchWeekStats(ref.watch(todayProvider)),
+);
+
+final currentStreakProvider = StreamProvider.autoDispose<StreakStats>(
+  (ref) => ref
+      .watch(statsRepositoryProvider)
+      .watchCurrentStreak(today: ref.watch(todayProvider)),
 );
 
 final weeklyCountsProvider = StreamProvider.autoDispose<List<WeeklyCount>>(
