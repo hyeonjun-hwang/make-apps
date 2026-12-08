@@ -125,13 +125,13 @@ class _EstimatedMaxExplanation extends StatelessWidget {
                 vertical: AppSpacing.md,
               ),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerLow,
+                color: theme.colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(AppRadius.md),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('계산 방법 (Epley 공식)', style: theme.textTheme.labelLarge),
+                  Text('계산 방법', style: theme.textTheme.labelLarge),
                   const SizedBox(height: AppSpacing.xs),
                   const Text('무게 × (1 + 횟수 ÷ 30)'),
                 ],

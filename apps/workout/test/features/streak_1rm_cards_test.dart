@@ -118,6 +118,24 @@ void main() {
       await tester.tap(find.byTooltip('예상 최대 무게 설명 보기'));
       await tester.pumpAndSettle();
       expect(find.text('예상 최대 무게란?'), findsOneWidget);
+      expect(find.text('계산 방법'), findsOneWidget);
+      expect(find.text('계산 방법 (Epley 공식)'), findsNothing);
+      final formulaBox = tester.widget<Container>(
+        find
+            .ancestor(
+              of: find.text('무게 × (1 + 횟수 ÷ 30)'),
+              matching: find.byType(Container),
+            )
+            .first,
+      );
+      final background = (formulaBox.decoration! as BoxDecoration).color!;
+      final formulaContext = tester.element(find.text('무게 × (1 + 횟수 ÷ 30)'));
+      final theme = Theme.of(formulaContext);
+      expect(background, theme.colorScheme.surfaceContainerHighest);
+      final foreground = DefaultTextStyle.of(formulaContext).style.color!;
+      final light = background.computeLuminance();
+      final dark = foreground.computeLuminance();
+      expect((light + 0.05) / (dark + 0.05), greaterThanOrEqualTo(4.5));
       expect(find.text('무게 × (1 + 횟수 ÷ 30)'), findsOneWidget);
       expect(
         find.text(

@@ -75,43 +75,75 @@ void main() {
             ),
         ];
       }
-      deps.stats.progress = (_) => ExerciseProgress(
-        exercise: TestExercises.bench,
-        points: [
-          for (var i = 0; i < 4; i++)
-            ProgressPoint(
-              date: DateTime(2026, 11, 10 + i * 7),
-              value: 45 + i * 5.0,
-            ),
-        ],
-        history: [
-          ExerciseHistoryItem(
-            date: DateTime(2026, 12, 8),
-            sets: const [
-              WorkoutSet(
-                id: 's',
-                position: 0,
-                weightKg: 60,
-                reps: 5,
-                isCompleted: true,
-              ),
+      deps.stats.progress = (query) {
+        if (state == 's9-hidden') {
+          // 모든 완료 세트가 13회: 실제 계산 경로에서도 1RM 후보가 없다.
+          return StatsCalculator.exerciseProgress(
+            [
+              for (var i = 0; i < 4; i++)
+                WorkoutDay(
+                  id: 'w$i',
+                  date: DateTime(2026, 11, 10 + i * 7),
+                  entries: [
+                    WorkoutExerciseEntry(
+                      id: 'e$i',
+                      position: 0,
+                      exercise: TestExercises.bench,
+                      sets: [
+                        WorkoutSet(
+                          id: 's$i',
+                          position: 0,
+                          weightKg: 45 + i * 5.0,
+                          reps: 13,
+                          isCompleted: true,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
             ],
-          ),
-        ],
-        best: PersonalRecord(
-          date: DateTime(2026, 12, 8),
-          reps: 5,
-          weightKg: 60,
-        ),
-        estimatedOneRepMax: state == 's9-hidden'
-            ? null
-            : EstimatedOneRepMax(
-                valueKg: 57.5 * (1 + 8 / 30),
-                weightKg: 57.5,
-                reps: 8,
-                date: DateTime(2026, 11, 28),
+            TestExercises.bench,
+            period: query.period,
+            metric: query.metric,
+            today: DateTime(2026, 12, 8),
+          );
+        }
+        return ExerciseProgress(
+          exercise: TestExercises.bench,
+          points: [
+            for (var i = 0; i < 4; i++)
+              ProgressPoint(
+                date: DateTime(2026, 11, 10 + i * 7),
+                value: 45 + i * 5.0,
               ),
-      );
+          ],
+          history: [
+            ExerciseHistoryItem(
+              date: DateTime(2026, 12, 8),
+              sets: const [
+                WorkoutSet(
+                  id: 's',
+                  position: 0,
+                  weightKg: 60,
+                  reps: 5,
+                  isCompleted: true,
+                ),
+              ],
+            ),
+          ],
+          best: PersonalRecord(
+            date: DateTime(2026, 12, 8),
+            reps: 5,
+            weightKg: 60,
+          ),
+          estimatedOneRepMax: EstimatedOneRepMax(
+            valueKg: 57.5 * (1 + 8 / 30),
+            weightKg: 57.5,
+            reps: 8,
+            date: DateTime(2026, 11, 28),
+          ),
+        );
+      };
       final boundaryKey = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(
@@ -129,6 +161,10 @@ void main() {
         router(tester).push('/stats/exercise/e-bench');
       }
       await tester.pumpAndSettle();
+      if (state == 's9-hidden') {
+        expect(find.byKey(const Key('orm-value')), findsNothing);
+        expect(find.text('60kg×13'), findsOneWidget);
+      }
       if (state == 's9-info') {
         await tester.tap(find.byTooltip('예상 최대 무게 설명 보기'));
         await tester.pumpAndSettle();
