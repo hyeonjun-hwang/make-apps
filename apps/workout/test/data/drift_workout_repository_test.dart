@@ -429,6 +429,7 @@ void main() {
         .first;
     final week = await d.stats.watchWeekStats(today).first;
     final counts = await d.stats.watchWeeklyCounts(endingWeekOf: today).first;
+    final streak = await d.stats.watchCurrentStreak(today: today).first;
     final list = await d.stats.watchExerciseStatsList().first;
     final progress = await d.stats
         .watchExerciseProgress(
@@ -442,8 +443,10 @@ void main() {
     expect(month, isNotEmpty);
     expect(week.previousWeekVolumeKg, greaterThan(0));
     expect(counts, hasLength(8));
+    expect(streak.hasAnyWorkout, isTrue);
     expect(list, hasLength(6));
     expect(progress.points.length, greaterThan(100));
+    expect(progress.estimatedOneRepMax, isNotNull);
     expect(
       sw.elapsed,
       lessThan(const Duration(seconds: 1)),

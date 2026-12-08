@@ -8,6 +8,7 @@ import '../../domain/domain.dart';
 import '../common/async_value_view.dart';
 import '../common/routes.dart';
 import 'weekly_bar_chart.dart';
+import 'streak_card.dart';
 
 /// 최고 기록 문구. `최고 60kg` / `최고 20회`
 String bestLabel(ExerciseStatsItem item) {
@@ -38,6 +39,11 @@ class StatsScreen extends ConsumerWidget {
           AsyncValueView<WeekStats>(
             value: ref.watch(weekStatsProvider),
             data: (stats) => WeekStatsCard(stats: stats),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AsyncValueView<StreakStats>(
+            value: ref.watch(currentStreakProvider),
+            data: (stats) => StreakCard(stats: stats),
           ),
           const SectionHeader(title: '주별 운동 횟수'),
           AppCard(

@@ -2,6 +2,32 @@ import 'enums.dart';
 import 'exercise.dart';
 import 'workout.dart';
 
+/// 오늘 또는 어제까지 이어진 완료 운동일. 기록 없음은 완료 운동일이 없음이다.
+class StreakStats {
+  const StreakStats({
+    required this.streakDays,
+    required this.workedToday,
+    required this.hasAnyWorkout,
+  });
+  final int streakDays;
+  final bool workedToday;
+  final bool hasAnyWorkout;
+}
+
+/// 전체 기록에서 계산한 추정값과 그 근거 세트. valueKg는 반올림 전 값이다.
+class EstimatedOneRepMax {
+  const EstimatedOneRepMax({
+    required this.valueKg,
+    required this.weightKg,
+    required this.reps,
+    required this.date,
+  });
+  final double valueKg;
+  final double weightKg;
+  final int reps;
+  final DateTime date;
+}
+
 /// 이번 주 통계.
 class WeekStats {
   const WeekStats({
@@ -145,6 +171,7 @@ class ExerciseProgress {
     required this.points,
     required this.history,
     this.best,
+    this.estimatedOneRepMax,
   });
 
   final Exercise exercise;
@@ -157,4 +184,7 @@ class ExerciseProgress {
 
   /// 전체 기간 (PRD 5.4: 무게 동률→횟수 많은 쪽→최근 날짜)
   final PersonalRecord? best;
+
+  /// 선택 기간·지표와 무관한 전체 기록 기준. 계산할 세트가 없으면 null.
+  final EstimatedOneRepMax? estimatedOneRepMax;
 }
